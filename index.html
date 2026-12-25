@@ -1,52 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daily Squish · Support</title><meta name="description" content="Help and contact for Daily Squish, a little box of things to squish."><link rel="icon" href="icon.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Daily Squish · Crush cute things. Feel better.</title>
+<meta name="description" content="A tiny stress-relief game for iPhone. 86 little things in crackly shells, made for your thumb. Coming soon to the App Store."><link rel="icon" href="icon.png"><meta name="theme-color" content="#fdeeea">
+<meta property="og:type" content="website"><meta property="og:title" content="Daily Squish"><meta property="og:description" content="Crush cute things. Feel better. A tiny stress-relief game, coming soon to iPhone."><meta property="og:image" content="https://liu112999.github.io/dailysquish/share.jpg"><meta property="og:url" content="https://liu112999.github.io/dailysquish/"><meta name="twitter:card" content="summary_large_image">
 <style>
-  :root { color-scheme: light; } * { box-sizing: border-box; }
-  html { background: #fbdfdc; } body { margin: 0; min-height: 100vh; background: linear-gradient(#fdeeea, #fbdfdc); color: #5b3b45; font: 16px/1.7 ui-rounded, "SF Pro Rounded", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
-  main { max-width: 620px; margin: 0 auto; padding: 14px 18px 60px; } a { color: #c2456d; }
-  nav { display: flex; justify-content: flex-end; gap: 16px; font-size: 15px; padding: 6px 4px; } nav a { text-decoration: none; }
-  .logo { display: block; width: 250px; height: auto; margin: 6px auto 4px; } #zh .logo { width: 200px; }
-  h1 { font-size: 25px; line-height: 1.35; margin: 10px 0 4px; text-align: center; color: #b43c64; } .sub { text-align: center; margin: 0 0 20px; color: #96707c; font-size: 15px; }
-  section { background: rgba(255, 255, 255, .72); border-radius: 22px; padding: 16px 20px; margin: 14px 0; box-shadow: 0 6px 22px rgba(214, 120, 140, .13); }
-  h2 { font-size: 18px; margin: 0 0 6px; color: #b43c64; } h3 { font-size: 16px; margin: 16px 0 2px; } p { margin: 4px 0; } ul { margin: 4px 0; padding-left: 20px; }
-  .mail { display: block; text-align: center; margin: 12px 0 8px; padding: 13px 10px; border-radius: 999px; background: linear-gradient(#ff9bb4, #f0698f); color: #fff; font-weight: 600; font-size: 17px; text-decoration: none; box-shadow: 0 5px 14px rgba(236, 98, 138, .35), inset 0 2px 0 rgba(255, 255, 255, .45); overflow-wrap: anywhere; }
-  hr { border: 0; border-top: 2px dotted #efb9c4; margin: 44px 40px; } footer { text-align: center; color: #a98590; font-size: 14px; margin-top: 26px; }
+  :root { color-scheme: light; } * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: #fbdfdc; overflow-x: hidden; } body { margin: 0; min-height: 100vh; overflow-x: hidden; background: radial-gradient(120% 70% at 50% 0, #fff6f2, #fdeae6 45%, #fbdcd9); color: #5b3b45; font: 17px/1.6 ui-rounded, "SF Pro Rounded", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  nav { position: absolute; top: 0; right: 0; left: 0; z-index: 3; display: flex; justify-content: flex-end; gap: 20px; font-size: 15px; padding: 16px 20px; } a { color: #b43c64; text-decoration: none; } a:hover { text-decoration: underline; }
+  .wrap { width: 100%; overflow-x: hidden; overflow-x: clip; padding-bottom: 22px; }
+  .page { position: relative; max-width: 1080px; margin: 0 auto; padding: 46px 20px 34px; display: grid; justify-items: center; gap: 22px; }
+  .say { text-align: center; position: relative; z-index: 2; } .logo { display: block; width: min(300px, 70vw); height: auto; margin: 0 auto 4px; }
+  h1 { font-size: clamp(31px, 8.6vw, 50px); line-height: 1.12; letter-spacing: -.01em; margin: 6px 0 10px; color: #a92f58; text-wrap: balance; } .say p { margin: 0 auto; max-width: 25em; color: #87606c; text-wrap: balance; }
+  .say .soon { display: inline-block; max-width: none; margin-top: 18px; padding: 13px clamp(16px, 5.5vw, 24px); border-radius: 999px; white-space: nowrap; background: linear-gradient(#ff9bb4, #ec5f88); color: #fff; font-weight: 650; font-size: clamp(15px, 4.4vw, 17px); box-shadow: 0 7px 18px rgba(236, 98, 138, .34), inset 0 2px 0 rgba(255, 255, 255, .5), inset 0 -3px 6px rgba(190, 40, 90, .22); }
+  .stage { position: relative; width: min(312px, 78vw); } .phone { position: relative; z-index: 1; border-radius: 46px; padding: 9px; background: linear-gradient(145deg, #fffaf7, #f3cfd3); box-shadow: 0 26px 60px rgba(190, 90, 115, .28), 0 4px 12px rgba(190, 90, 115, .16), inset 0 0 0 1px rgba(255, 255, 255, .9); }
+  .phone video { display: block; width: 100%; height: auto; aspect-ratio: 886 / 1920; object-fit: cover; border-radius: 38px; background: #7a3049; }
+  #sound { position: absolute; left: 43%; bottom: 26px; transform: translateX(-50%); display: flex; align-items: center; gap: 9px; padding: 11px 19px 11px 15px; border: 0; border-radius: 999px; font: 650 15px/1.2 inherit; font-family: inherit; color: #a92f58; background: rgba(255, 252, 250, .94); box-shadow: 0 5px 16px rgba(80, 15, 40, .28); cursor: pointer; white-space: nowrap; transition: opacity .3s, transform .2s; } #sound:active { transform: translateX(-50%) scale(.95); } #sound svg { width: 20px; height: 20px; } .on #sound { opacity: 0; pointer-events: none; }
+  .bit { position: absolute; z-index: 0; border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; animation: bob 6s ease-in-out infinite; } .bit img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 12px rgba(170, 80, 100, .24)); transform-origin: 50% 88%; user-select: none; -webkit-user-drag: none; will-change: transform; } .bit.front { z-index: 2; }
+  @keyframes bob { 50% { translate: 0 -9px; rotate: 2deg; } }
+  .b1 { width: 92px; left: -58px; top: 9%; } .b2 { width: 82px; right: -50px; top: 21%; animation-delay: -2s; } .b3 { width: 88px; left: -56px; top: 42%; animation-delay: -4s; } .b4 { width: 94px; right: -58px; top: 55%; animation-delay: -1s; } .b5 { width: 84px; left: -46px; top: 76%; animation-delay: -3s; } .b6 { width: clamp(92px, 30vw, 122px); right: -44px; bottom: -34px; animation: none; }
+  .zh { text-align: center; margin-top: 30px; color: #87606c; font-size: 16px; } .zh img { display: block; width: 128px; height: auto; margin: 0 auto 2px; } .zh p { margin: 2px 0; }
+  footer { text-align: center; color: #a98590; font-size: 14px; padding: 0 20px 34px; } footer a { margin: 0 9px; }
+  @media (min-width: 860px) {
+    .page { grid-template-columns: 1.05fr .95fr; align-items: center; padding: 58px 40px 30px; column-gap: 40px; min-height: min(880px, 100vh); } .say { text-align: left; } .say .logo { margin: 0 0 6px -18px; width: 370px; } .say p { margin: 0; font-size: 20px; } .stage { width: min(330px, 39vh); }
+    #sound { left: 50%; } .b1 { width: 128px; left: -150px; top: 6%; } .b2 { width: 112px; right: -124px; top: 15%; } .b3 { width: 112px; left: -118px; top: 43%; } .b4 { width: 132px; right: -146px; top: 46%; } .b5 { width: 118px; left: -158px; top: 74%; } .b6 { width: 188px; right: -128px; bottom: -14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bit { animation: none; } }
 </style>
 </head>
-<body><main>
-<nav><a href="#zh">中文</a><a href="privacy.html">Privacy</a></nav>
-<img class="logo" src="logo_en.webp" alt="Daily Squish" width="720" height="478">
-<h1>Hi! How can we help?</h1><p class="sub">Something stuck, broken, or not squishy enough?</p>
-<section><h2>Write to us</h2><a class="mail" href="mailto:&#108;&#105;&#117;&#121;&#110;&#53;&#53;&#54;&#54;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#108;&#105;&#117;&#121;&#110;&#53;&#53;&#54;&#54;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a><p>Please tell us your phone model and what happened. A screenshot helps a lot.</p></section>
-<section><h2>Quick answers</h2>
-<h3>I can’t hear anything</h3><p>Turn the volume up. Then tap the calendar button at the bottom and check that <b>Sound</b> is on.</p>
-<h3>I can’t feel the buzz</h3><p>Tap the calendar button and check that <b>Buzz</b> is on. Haptics also need to be on in your iPhone’s settings.</p>
-<h3>How do I change the language?</h3><p>Tap the calendar button. English and 中文 are both on that card.</p>
-<h3>My picture won’t save</h3><p>Open the Settings app, find Daily Squish, tap Photos, and allow it to add photos. It can only add pictures. It can’t see the ones you already have.</p>
-<h3>I bought the whole box and it’s locked again</h3><p>Tap the calendar button, go to the bottom of the card and tap Restore Purchases. Use the Apple account you bought it with. You won’t be charged again.</p>
-<h3>I’d like a refund</h3><p>Apple handles refunds. Go to reportaproblem.apple.com and sign in with the Apple account you bought it with.</p>
-<h3>Will my words and my collection move to a new phone?</h3><p>They live only on your phone. If you move to a new phone from your own backup, they come along with it. We have no copy.</p>
-<h3>It feels slow or jumpy</h3><p>Tap the calendar button, then <b>Privacy</b> at the bottom, then <b>Smoothness</b>. Send us a screenshot of that little card and we’ll know where to look.</p>
-</section>
-<hr>
-<div lang="zh-CN" id="zh">
-<img class="logo" src="logo_zh.webp" alt="今日捏捏" width="560" height="528">
-<h1>有什么要帮忙的？</h1><p class="sub">卡住了、出错了、捏得不过瘾，都可以说</p>
-<section><h2>写信给我们</h2><a class="mail" href="mailto:&#108;&#105;&#117;&#121;&#110;&#53;&#53;&#54;&#54;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#108;&#105;&#117;&#121;&#110;&#53;&#53;&#54;&#54;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a><p>请写上手机型号，和当时发生了什么。能附一张截图最好。</p></section>
-<section><h2>常见问题</h2>
-<h3>没有声音</h3><p>先把音量调大。再点底下的日历按钮，看看<b>声音</b>是不是开着。</p>
-<h3>没有震动</h3><p>点底下的日历按钮，看看<b>震动</b>是不是开着。手机设置里的触感反馈也要开。</p>
-<h3>怎么换语言</h3><p>点底下的日历按钮，那张卡片上就能换中文和英文。</p>
-<h3>照片存不进相册</h3><p>打开手机的“设置”，找到 Daily Squish，点“照片”，允许它添加照片。它只能往里存，看不到你原来的照片。</p>
-<h3>买过整盒，怎么又锁上了</h3><p>点底下的日历按钮，拉到那张卡片最下面，点“恢复购买”。要用当时买的那个苹果账号，不会再收一次钱。</p>
-<h3>想退款</h3><p>退款由苹果办。打开 reportaproblem.apple.com，用当时买的那个苹果账号登录。</p>
-<h3>换了新手机，以前写的字和收集的东西还在吗</h3><p>这些只存在你的手机里。用你自己的备份换到新手机，会一起过去。我们没有存。</p>
-<h3>有点卡</h3><p>点底下的日历按钮，点最下面的<b>隐私</b>，再点<b>流畅度</b>，把那张小卡片截图发给我们，我们就知道该看哪里。</p>
-</section>
-<p class="sub"><a href="privacy.html#zh">隐私说明</a></p>
-</div>
-<footer>© 2026 Daily Squish · 今日捏捏</footer>
-</main></body>
+<body>
+<nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+<div class="wrap"><main class="page">
+  <section class="say">
+    <img class="logo" src="logo_en.webp" alt="Daily Squish" width="720" height="478">
+    <h1>Crush cute things. Feel better.</h1>
+    <p>86 little things in crackly shells, made for your thumb. And a kitten who finishes your snacks.</p>
+    <p class="soon">Coming soon to the App Store</p>
+  </section>
+  <section class="stage" aria-label="The game being played">
+    <button class="bit b1" aria-label="Strawberry"><img src="bits/strawberry.webp" alt="" width="320" height="320"></button><button class="bit b2" aria-label="Duck in ice"><img src="bits/duck.webp" alt="" width="320" height="320"></button>
+    <button class="bit b3" aria-label="Piggy bank"><img src="bits/piggy.webp" alt="" width="320" height="320"></button><button class="bit b4" aria-label="Storm cloud"><img src="bits/storm.webp" alt="" width="320" height="320"></button>
+    <button class="bit b5" aria-label="Croissant"><img src="bits/croissant.webp" alt="" width="320" height="320"></button><button class="bit b6 front" aria-label="The kitten"><img src="bits/kitten.webp" alt="" width="448" height="581"></button>
+    <div class="phone" id="phone"><video id="film" src="daily-squish.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="metadata" width="886" height="1920"></video>
+      <button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.2v5.6c0 .5.4.9.9.9h3l4.5 3.7c.6.5 1.4.1 1.4-.7V5.300c0-.8-.8-1.200-1.400-.7L7.900 8.300h-3c-.5 0-.9.4-.9.9z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.800 9.200a4 4 0 0 1 0 5.600M19.200 6.800a7.400 7.400 0 0 1 0 10.400"/></svg>Hear it crunch</button></div>
+  </section>
+</main></div>
+<section class="zh" lang="zh-CN"><img src="logo_zh.webp" alt="今日捏捏" width="560" height="528"><p>把可爱的东西捏开，心情就好了。</p><p>即将在 App Store 上架</p></section>
+<footer><p><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="support.html#zh" lang="zh-CN">客服</a></p>© 2026 Daily Squish</footer>
+<script>
+  // Tap for sound: play from the start. Tap the film again to mute.
+  var film = document.getElementById("film"), phone = document.getElementById("phone"), loud = function (on) { film.muted = !on; phone.classList.toggle("on", on); if (on) film.currentTime = 0; film.play().catch(function () {}); };
+  document.getElementById("sound").addEventListener("click", function () { loud(true); }); film.addEventListener("click", function () { loud(film.muted); });
+  // The little things around the phone squish under your finger and wobble back.
+  document.querySelectorAll(".bit").forEach(function (b) {
+    var img = b.firstElementChild, k = 0, v = 0, to = 0, run = false, last = 0;
+    function step(t) { var dt = Math.min(0.03, (t - last) / 1000 || 0.016); last = t; for (var i = 0; i < 2; i++) { v += ((to - k) * 420 - v * 11) * dt / 2; k += v * dt / 2; } img.style.transform = "scale(" + (1 + 0.5 * k).toFixed(4) + "," + (1 - k).toFixed(4) + ")"; if (Math.abs(k - to) < 0.001 && Math.abs(v) < 0.01) { run = false; if (!to) img.style.transform = ""; return; } requestAnimationFrame(step); }
+    function go(x) { to = x; if (!run) { run = true; last = performance.now(); requestAnimationFrame(step); } }
+    b.addEventListener("pointerdown", function () { go(0.3); }); ["pointerup", "pointerleave", "pointercancel"].forEach(function (e) { b.addEventListener(e, function () { go(0); }); }); b.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { go(0.3); setTimeout(function () { go(0); }, 110); } });
+  });
+</script>
+</body>
 </html>
