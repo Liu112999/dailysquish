@@ -27,6 +27,7 @@ body { margin:0; display:grid; place-items:center; min-height:100vh; min-height:
 main { display:grid; justify-items:center; gap:clamp(13px,2.8svh,26px); text-align:center; max-width:100% }
 h1,p { margin:0; text-wrap:balance }
 h1 { max-width:12em; font-size:clamp(29px,8vw,41px); font-weight:800; line-height:1.08; letter-spacing:-.035em; color:#992f57 }
+:lang(zh) header p, :lang(zh) small { word-break:keep-all; overflow-wrap:anywhere }
 :lang(zh) h1 { font-size:clamp(25px,8vw,36px); letter-spacing:.02em }
 header p { margin-top:8px; font-size:clamp(16px,4.7vw,20px); color:#8f4358 }
 figure { position:relative; width:min(79vw,44vh,372px); width:min(79vw,44svh,372px); margin:0; padding:7px; background:#fffefb; border-radius:15%; box-shadow:0 16px 34px -10px #a23a5c47,0 3px 8px #a23a5c15; transform:rotate(-2deg) }
@@ -45,7 +46,7 @@ footer { display:grid; gap:14px; justify-items:center; margin-top:6px }
 small { max-width:min(89vw,340px); font-size:clamp(14px,3.7vw,16px); line-height:1.48; text-wrap:balance }
 [hidden] { display:none!important }
 @media(max-height:680px) { main { gap:13px } h1 { font-size:27px } figure { width:min(68vw,34vh) } #go,#help { padding:12px 21px } #get { padding:10px 21px; margin-top:0 } footer { gap:9px; margin-top:2px } }
-@media(orientation:landscape) and (max-height:530px) { main { grid-template-columns:auto 1fr; width:min(90vw,800px); column-gap:6vw } figure { grid-row:1/3; align-self:center; width:min(37vw,76vh) } footer { align-self:start } header { align-self:end } #go,#get,#help,small { min-width:0; max-width:42vw } }
+@media(orientation:landscape) and (max-height:530px) { main { grid-template-columns:auto 1fr; width:min(90vw,800px); column-gap:6vw } figure { grid-row:1/3; align-self:center; width:min(37vw,76vh) } footer { align-self:start } header { align-self:end } #go,#get,#help,small { min-width:0; max-width:42vw } h1 { font-size:24px } header p { margin-top:5px; font-size:15px } small { font-size:12.5px; line-height:1.38 } footer { gap:7px } }
 </style>
 </head>
 <body>
@@ -70,18 +71,17 @@ small { max-width:min(89vw,340px); font-size:clamp(14px,3.7vw,16px); line-height
 </main>
 <script>
 // 信里的字不放到网页、标题或预览。只检查码，原样交给装好的游戏。
+// # 后头：那颗的码；请人帮忙的多 ~哪一类~号；回给他的再多 ~章。章是 0 就当普通回信。后面几段不认识，就当普通来信。
 (function () {
   "use strict";
-  var zh = /^zh/i.test(navigator.language || ""), inside = /MicroMessenger|Instagram|TikTok|musical[_.]ly|BytedanceWebview|trill|FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(navigator.userAgent), droid = /Android/i.test(navigator.userAgent);
-  var el = function (id) { return document.getElementById(id); };
+  var lang = navigator.language || "", zh = /^zh/i.test(lang), tw = /^zh-(tw|hk|mo|hant)/i.test(lang), inside = /MicroMessenger|Instagram|TikTok|musical[_.]ly|BytedanceWebview|trill|FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(navigator.userAgent), droid = /Android/i.test(navigator.userAgent);
+  var el = function (id) { return document.getElementById(id); }, t = function (cn, hk, en) { return tw ? hk : zh ? cn : en; };
+  var KIND = { fruit: ["水果", "水果", "all the Fruit"], food: ["好吃的", "好吃的", "all the Treats"], thing: ["小物件", "小物件", "all the Things"], cute: ["小可爱", "小可愛", "all the Cuties"], dream: ["奇思妙想", "奇思妙想", "all the Wonders"] };
   if (zh) {
-    document.documentElement.lang = "zh-CN";
-    document.title = "有人寄了一颗给你 · 今日捏捏";
-    el("out").textContent = "有人寄了一颗给你";
-    el("say").textContent = "捏开才看得到";
-    el("go").textContent = "在《今日捏捏》里打开";
-    el("get").textContent = "去 App Store 下载";
-    el("pic").alt = "小猪存钱罐";
+    document.documentElement.lang = tw ? "zh-TW" : "zh-CN";
+    el("go").textContent = t("在《今日捏捏》里打开", "在《今日捏捏》裡打開");
+    el("get").textContent = t("去 App Store 下载", "去 App Store 下載");
+    el("pic").alt = t("小猪存钱罐", "小豬撲滿");
   }
   function valid(code) {
     if (!/^[\w-]{8,2000}$/.test(code)) return false;
@@ -94,25 +94,49 @@ small { max-width:min(89vw,340px); font-size:clamp(14px,3.7vw,16px); line-height
         /[^\s\p{C}\p{M}]/u.test(a[5]);
     } catch (_) { return false; }
   }
-  var tip = el("tip"), hint = droid ? (zh ? "换一台 iPhone 打开原消息里的链接，就能捏开它。" : "Open the link in your message on an iPhone to crack it.") : inside ?
-    (zh ? "还没装？先去下载，装好以后重开原消息里的链接。" : "Don’t have it yet? Get it, then reopen the link in your message.") :
-    (zh ? "还没装？先去下载，装好回到这一页，再点打开。点了没反应，就换 Safari 打开。" : tip.textContent);
+  /** 拆开 # 后头那一串 */
+  function read() {
+    var s = location.hash.slice(1), k = s.indexOf("~"), code = k < 0 ? s : s.slice(0, k), rest = k < 0 ? "" : s.slice(k + 1), m = /^(fruit|food|thing|cute|dream)~[\w-]{16}(?:~([\w-]{16}|0))?$/.exec(rest);
+    return { code: code, rest: m ? rest : "", kind: m ? m[1] : "", back: !!(m && m[2]), counts: !!(m && m[2] && m[2] !== "0") };
+  }
+  function words(r) {
+    var k = KIND[r.kind], cute = r.kind === "cute";
+    if (r.kind && !r.back) return cute
+      ? [t("帮朋友捏捏它", "幫朋友捏捏牠", "Squish this one for a friend"), t("头一回玩？捏完回一颗，你们俩的", "頭一回玩？捏完回一顆，你們倆的", "New here? Squish it, send one back, and you both get ") + t(k[0] + "就都开了", k[1] + "就都開了", k[2] + ".")]
+      : [t("帮朋友捏开它", "幫朋友捏開它", "Your friend can’t open this one"), t("头一回玩？捏开它、回一颗，你们俩的", "頭一回玩？捏開它、回一顆，你們倆的", "New here? Crack it, send one back, and you both get ") + t(k[0] + "就都开了", k[1] + "就都開了", k[2] + ".")];
+    if (r.counts) return [t("朋友回了你一颗", "朋友回了你一顆", "Your friend sent one back"), t("捏开它，" + k[0] + "就全开了", "捏開它，" + k[1] + "就全開了", "Crack it open to get " + k[2] + ".")];
+    if (r.back) return [t("朋友回了你一颗", "朋友回了你一顆", "Your friend sent one back"), t("捏开才看得到", "捏開才看得到", "Crack it open to read the note.")];
+    return [t("有人寄了一颗给你", "有人寄了一顆給你", "Someone sent you a squish"), t("捏开才看得到", "捏開才看得到", "Crack it open to read the note.")];
+  }
+  var tip = el("tip"), hint = droid ? t("换一台 iPhone 打开原消息里的链接，就能捏开它。", "換一台 iPhone 打開原訊息裡的連結，就能捏開它。", "Open the link in your message on an iPhone to crack it.") : inside ?
+    t("还没装？先去下载，装好以后重开原消息里的链接。", "還沒裝？先去下載，裝好以後重開原訊息裡的連結。", "Don’t have it yet? Get it, then reopen the link in your message.") :
+    t("还没装？先去下载，装好回到这一页，再点打开。点了没反应，就换 Safari 打开。", "還沒裝？先去下載，裝好回到這一頁，再點打開。點了沒反應，就換 Safari 打開。", tip.textContent);
+  // 新寄出来的信（带后面那段的）才有：刚装好的 App 首页会出一颗“粘贴”
+  var paste = t("还没装？点下载，装好打开，在首页点一下“粘贴”就收到。也可以回到这一页点打开。", "還沒裝？點下載，裝好打開，在首頁點一下「貼上」就收到。也可以回到這一頁點打開。", "Don’t have it yet? Get it, open it, and tap Paste on the first screen. Or come back here and tap Open.");
   el("get").hidden = droid; // 安卓上还没有，别让人白点
+  // 点下载那一下，把整条链接放进剪贴板：装好头一次打开就接得上。放不进去也照样去商店
+  el("get").addEventListener("click", function () {
+    if (!valid(read().code)) return;
+    var s = location.href;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(s).catch(function () {}); return; } } catch (_) { /* 换老办法 */ }
+    try { var a = document.createElement("textarea"); a.value = s; a.setAttribute("readonly", ""); a.style.cssText = "position:fixed;left:0;top:0;opacity:0"; document.body.appendChild(a); a.select(); a.setSelectionRange(0, s.length); document.execCommand("copy"); a.remove(); } catch (_) { /* 算了 */ }
+  });
   function show() {
-    var code = location.hash.slice(1), ok = valid(code), go = el("go"), cover = el("cover"), help = el("help");
+    var r = read(), ok = valid(r.code), go = el("go"), cover = el("cover"), help = el("help"), w = words(ok ? r : { kind: "" });
+    el("out").textContent = w[0]; el("say").textContent = w[1]; document.title = w[0] + t(" · 今日捏捏", " · 今日捏捏", " · Daily Squish");
     // 同页换信也要更新两处，不能点图打开上一封。
     go.hidden = !ok || inside || droid;
     if (go.hidden) {
       go.removeAttribute("href"); cover.removeAttribute("href"); cover.removeAttribute("aria-labelledby");
     } else {
-      cover.href = go.href = "dailysquish://open/" + code;
+      cover.href = go.href = "dailysquish://open/" + r.code + (r.rest ? "?i=" + r.rest : "");
       cover.setAttribute("aria-labelledby", "pic go");
     }
     help.hidden = !go.hidden;
-    help.textContent = !ok ? (zh ? "请打开原消息里的完整链接" : "Try the full link in the original message.") :
-      droid ? (zh ? "《今日捏捏》现在只有 iPhone 版" : "Daily Squish is only on iPhone for now.") :
-      (zh ? "点右上角，用 Safari 打开" : "Tap the menu at the top right and open in Safari.");
-    tip.textContent = ok ? hint : (zh ? "还是打不开？请朋友再寄一颗吧。" : "Still stuck? Ask your friend to resend it.");
+    help.textContent = !ok ? t("请打开原消息里的完整链接", "請打開原訊息裡的完整連結", "Try the full link in the original message.") :
+      droid ? t("《今日捏捏》现在只有 iPhone 版", "《今日捏捏》現在只有 iPhone 版", "Daily Squish is only on iPhone for now.") :
+      t("点右上角，用 Safari 打开", "點右上角，用 Safari 打開", "Tap the menu at the top right and open in Safari.");
+    tip.textContent = ok ? (r.rest && !droid ? paste : hint) : t("还是打不开？请朋友再寄一颗吧。", "還是打不開？請朋友再寄一顆吧。", "Still stuck? Ask your friend to resend it.");
   }
   show(); addEventListener("hashchange", show);
 })();
